@@ -74,10 +74,13 @@ header {
 
 .header-content h1 { margin: 0; }
 
-.header-guitar {
-  width: 160px;
+.header-logo {
+  display: block;
+  width: clamp(260px, 30vw, 340px);
+  max-width: 62vw;
   height: auto;
   object-fit: contain;
+  flex: 0 1 auto;
 }
 
 nav {
@@ -1315,7 +1318,8 @@ section img {
 @media (max-width: 600px) {
   header { padding: 25px 12px; }
   h1 { font-size: 34px; letter-spacing: 3px; }
-  .header-guitar { width: 110px; }
+
+.header-logo { width: min(250px, 78vw); max-width: 78vw; }
   nav { gap: 5px; }
   nav a { margin: 5px; font-size: 13px; }
   .practice-timer-box,
@@ -1458,7 +1462,7 @@ header {
   letter-spacing: clamp(3px, .8vw, 9px);
   text-shadow: 0 3px 0 #5b0008, 0 0 18px rgba(255,0,20,.55);
 }
-.header-guitar { width: clamp(95px, 14vw, 165px); filter: drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
+
 header > p { margin: 18px 0 0; color: rgba(255,255,255,.82); letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
 nav {
   position: sticky;
@@ -1571,7 +1575,9 @@ footer {
 }
 #backToTop:hover { box-shadow: 0 12px 30px rgba(190,0,20,.42); }
 .back-to-top-wrap { position: relative; z-index: 3; text-align: center; padding: 0 14px; }
+.header-logo { width: clamp(260px, 30vw, 340px); max-width: 62vw; }
 @media (max-width: 700px) {
+  .header-logo { width: min(250px, 78vw); max-width: 78vw; }
   header { padding: 30px 14px; }
   .header-content { flex-direction: column-reverse; }
   .header-content h1 { letter-spacing: 3px; }
@@ -1682,6 +1688,42 @@ body.neon-mode footer { border-color: #d000ff; box-shadow: 0 -5px 25px #a000ff33
 @keyframes neonPulse { 0%,100% { box-shadow: 0 0 12px #b000ff44; } 50% { box-shadow: 0 0 28px #d000ff88; } }
 body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
+
+/* Ustawienie logo idealnie na środku nagłówka */
+.header-content {
+  position: relative;
+  min-height: 190px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.header-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(360px, 40vw, 460px);
+  max-width: 65vw;
+  height: auto;
+  z-index: 2;
+  flex: none;
+}
+
+@media (max-width: 700px) {
+  .header-content {
+    min-height: 175px;
+    flex-direction: row;
+  }
+  .header-logo {
+    top: 42%;
+    width: min(290px, 76vw);
+    max-width: 76vw;
+  }
+
+}
+
 </style>
 </head>
 
@@ -1691,8 +1733,7 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
 <header>
   <div class="header-content">
-    <h1>GUITAR WORLD </h1>
-    <img src="gitara.png" alt="Moja gitara" class="header-guitar">
+    <img src="logo-gw.png" alt="Guitar World" class="header-logo">
   </div>
   <p>ROCK • METAL • GUITAR</p>
 </header>
