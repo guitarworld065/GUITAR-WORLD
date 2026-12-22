@@ -74,10 +74,13 @@ header {
 
 .header-content h1 { margin: 0; }
 
-.header-guitar {
-  width: 160px;
+.header-logo {
+  display: block;
+  width: clamp(260px, 30vw, 340px);
+  max-width: 62vw;
   height: auto;
   object-fit: contain;
+  flex: 0 1 auto;
 }
 
 nav {
@@ -742,38 +745,6 @@ section img {
   text-align: center;
 }
 
-.metronome-meter-options {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 18px auto 24px;
-}
-
-.metronome-meter-button {
-  padding: 9px 16px;
-  background: #222;
-  color: white;
-  border: 1px solid #900;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease;
-}
-
-.metronome-meter-button:hover,
-.metronome-meter-button.active {
-  background: #a00000;
-  border-color: #ff3333;
-}
-
-.metronome-meter-label {
-  margin: 0 auto 8px;
-  color: #ffb3b3;
-  font-weight: bold;
-}
-
 .metronome-beats {
   display: flex;
   justify-content: center;
@@ -1347,7 +1318,8 @@ section img {
 @media (max-width: 600px) {
   header { padding: 25px 12px; }
   h1 { font-size: 34px; letter-spacing: 3px; }
-  .header-guitar { width: 110px; }
+
+.header-logo { width: min(250px, 78vw); max-width: 78vw; }
   nav { gap: 5px; }
   nav a { margin: 5px; font-size: 13px; }
   .practice-timer-box,
@@ -1490,7 +1462,7 @@ header {
   letter-spacing: clamp(3px, .8vw, 9px);
   text-shadow: 0 3px 0 #5b0008, 0 0 18px rgba(255,0,20,.55);
 }
-.header-guitar { width: clamp(95px, 14vw, 165px); filter: drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
+
 header > p { margin: 18px 0 0; color: rgba(255,255,255,.82); letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
 nav {
   position: sticky;
@@ -1603,7 +1575,9 @@ footer {
 }
 #backToTop:hover { box-shadow: 0 12px 30px rgba(190,0,20,.42); }
 .back-to-top-wrap { position: relative; z-index: 3; text-align: center; padding: 0 14px; }
+.header-logo { width: clamp(260px, 30vw, 340px); max-width: 62vw; }
 @media (max-width: 700px) {
+  .header-logo { width: min(250px, 78vw); max-width: 78vw; }
   header { padding: 30px 14px; }
   .header-content { flex-direction: column-reverse; }
   .header-content h1 { letter-spacing: 3px; }
@@ -1714,6 +1688,42 @@ body.neon-mode footer { border-color: #d000ff; box-shadow: 0 -5px 25px #a000ff33
 @keyframes neonPulse { 0%,100% { box-shadow: 0 0 12px #b000ff44; } 50% { box-shadow: 0 0 28px #d000ff88; } }
 body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
+
+/* Ustawienie logo idealnie na środku nagłówka */
+.header-content {
+  position: relative;
+  min-height: 190px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.header-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(360px, 40vw, 460px);
+  max-width: 65vw;
+  height: auto;
+  z-index: 2;
+  flex: none;
+}
+
+@media (max-width: 700px) {
+  .header-content {
+    min-height: 175px;
+    flex-direction: row;
+  }
+  .header-logo {
+    top: 42%;
+    width: min(290px, 76vw);
+    max-width: 76vw;
+  }
+
+}
+
 </style>
 </head>
 
@@ -1723,8 +1733,7 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
 <header>
   <div class="header-content">
-    <h1>GUITAR WORLD </h1>
-    <img src="gitara.png" alt="Moja gitara" class="header-guitar">
+    <img src="logo-gw.png" alt="Guitar World" class="header-logo">
   </div>
   <p>ROCK • METAL • GUITAR</p>
 </header>
@@ -1796,6 +1805,14 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
     <img src="happybirthday2.jpg" width="300" alt="Happy Birthday część 2">
   </div>
 
+  <div class="difficulty-item" data-levels="medium">
+    <h3>JAK WYTRESOWAĆ SMOKA</h3>
+    <p class="tuning">Strojenie klasyczne: E A D G B E</p>
+    <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
+    <p>Tabulatura – Jak wytresować smoka</p>
+    <img src="jakwytresowaćsmoka.jpg" width="300" alt="Jak wytresować smoka – tabulatura gitarowa">
+  </div>
+
   <div class="difficulty-item" data-levels="easy">
     <h3> CHIVAS – DEATH NOTE</h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
@@ -1821,14 +1838,6 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
     <p class="tuning">Strojenie: E A D G B E (standardowe)</p>
     <p class="difficulty"><span class="hard">TRUDNY</span> / <span class="medium">ŚREDNI</span></p>
     <img src="enter-sandman.jpg" width="300" alt="Enter Sandman – Metallica">
-  </div>
-
-  <div class="difficulty-item" data-levels="medium">
-    <h3> JAK WYTRESOWAĆ SMOKA </h3>
-    <p class="tuning">Strojenie klasyczne: E A D G B E</p>
-    <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
-    <p>Tabulatura – Jak wytresować smoka</p>
-    <img src="jakwytresowaćsmoka.jpg" width="300" alt="Tabulatura gitarowa – Jak wytresować smoka">
   </div>
 
   <div class="difficulty-item" data-levels="hard">
@@ -2014,18 +2023,20 @@ E|-0----6-5--------------------
   </div></div>
     <div class="tool-panel"><div class="metronome-box">
     <h2>METRONOM GITAROWY</h2>
-    <p>Ustaw tempo i wybierz metrum dopasowane do ćwiczonego utworu.</p>
+    <p>Ustaw tempo i wybierz metrum do ćwiczeń.</p>
 
     <div class="metronome-display" id="metronome-value">100 BPM
       <small>uderzeń na minutę</small>
     </div>
 
-    <p class="metronome-meter-label">WYBIERZ METRUM</p>
-    <div class="metronome-meter-options" role="group" aria-label="Wybór metrum">
-      <button class="metronome-meter-button" type="button" data-meter="2/4" aria-pressed="false">2/4</button>
-      <button class="metronome-meter-button" type="button" data-meter="3/4" aria-pressed="false">3/4</button>
-      <button class="metronome-meter-button active" type="button" data-meter="4/4" aria-pressed="true">4/4</button>
-      <button class="metronome-meter-button" type="button" data-meter="6/8" aria-pressed="false">6/8</button>
+    <div class="metronome-bpm-row">
+      <label for="metronome-meter">METRUM</label>
+      <select id="metronome-meter" class="metronome-bpm-input" aria-label="Wybierz metrum">
+        <option value="2">2/4</option>
+        <option value="3">3/4</option>
+        <option value="4" selected>4/4</option>
+        <option value="6">6/8</option>
+      </select>
     </div>
 
     <div class="metronome-bpm-row">
@@ -2034,11 +2045,11 @@ E|-0----6-5--------------------
       <input class="metronome-bpm-input" id="metronome-number" type="number" min="40" max="240" value="100" aria-label="Tempo w BPM">
     </div>
 
-    <div class="metronome-beats" id="metronome-beats" aria-label="Cztery uderzenia na takt">
-      <span class="metronome-beat" id="metronome-beat-0"></span>
-      <span class="metronome-beat" id="metronome-beat-1"></span>
-      <span class="metronome-beat" id="metronome-beat-2"></span>
-      <span class="metronome-beat" id="metronome-beat-3"></span>
+    <div class="metronome-beats" id="metronome-beats" aria-label="Uderzenia w takcie">
+      <span class="metronome-beat active"></span>
+      <span class="metronome-beat"></span>
+      <span class="metronome-beat"></span>
+      <span class="metronome-beat"></span>
     </div>
 
     <div class="metronome-controls">
@@ -2046,7 +2057,7 @@ E|-0----6-5--------------------
       <button class="metronome-button shutdown" id="metronome-off" type="button">WYŁĄCZ</button>
     </div>
     <p class="metronome-status" id="metronome-status" aria-live="polite">Metronom jest wyłączony.</p>
-    <p><small>Pierwsze uderzenie w takcie jest mocniejsze. W metrum 6/8 akcent przypada również na czwarte uderzenie.</small></p>
+    <p><small>Pierwsze uderzenie w takcie jest mocniejsze.</small></p>
   </div></div>
     <div class="tool-panel"><div class="practice-timer-box">
     <h2>LICZNIK CZASU ĆWICZEŃ</h2>
@@ -3987,31 +3998,27 @@ tunerStop.addEventListener("click", stopTuner);
   const toggle = document.getElementById("metronome-toggle");
   const off = document.getElementById("metronome-off");
   const status = document.getElementById("metronome-status");
-  const beatContainer = document.getElementById("metronome-beats");
-  const meterButtons = document.querySelectorAll(".metronome-meter-button");
+  const meterSelect = document.getElementById("metronome-meter");
+  const beatsContainer = document.getElementById("metronome-beats");
 
   let bpm = 100;
+  let beatsPerBar = Number(meterSelect.value);
   let beat = 0;
   let timer = null;
   let audioContext = null;
   let isRunning = false;
-  let meter = "4/4";
-  let beatCount = 4;
+  let beatLights = [];
 
-  function getAccent(currentBeat) {
-    if (meter === "6/8") return currentBeat === 0 || currentBeat === 3;
-    return currentBeat === 0;
-  }
-
-  function createBeatLights() {
-    beatContainer.replaceChildren();
-    beatContainer.setAttribute("aria-label", `${beatCount} uderzeń na takt w metrum ${meter}`);
-    for (let i = 0; i < beatCount; i++) {
+  function renderBeats() {
+    beatsContainer.innerHTML = "";
+    beatLights = [];
+    for (let i = 0; i < beatsPerBar; i++) {
       const light = document.createElement("span");
       light.className = "metronome-beat";
-      light.id = `metronome-beat-${i}`;
-      beatContainer.appendChild(light);
+      beatsContainer.appendChild(light);
+      beatLights.push(light);
     }
+    beatsContainer.setAttribute("aria-label", `${beatsPerBar} uderzeń na takt`);
   }
 
   function showTempo() {
@@ -4029,26 +4036,21 @@ tunerStop.addEventListener("click", stopTuner);
   }
 
   function flashBeat(currentBeat) {
-    const lights = beatContainer.querySelectorAll(".metronome-beat");
-    lights.forEach((light, index) => light.classList.toggle("active", index === currentBeat));
+    beatLights.forEach((light, index) => light.classList.toggle("active", index === currentBeat));
     window.setTimeout(() => {
-      const currentLight = beatContainer.querySelector(`#metronome-beat-${currentBeat}`);
-      if (currentLight) currentLight.classList.remove("active");
+      if (beatLights[currentBeat]) beatLights[currentBeat].classList.remove("active");
     }, 110);
   }
 
   function clickSound(currentBeat) {
     if (!audioContext || audioContext.state !== "running") return;
-
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
-    const strong = getAccent(currentBeat);
-
+    const strong = currentBeat === 0;
     oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(strong ? 1250 : 850, audioContext.currentTime);
     gain.gain.setValueAtTime(strong ? 0.34 : 0.16, audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.075);
-
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
     oscillator.start();
@@ -4058,7 +4060,7 @@ tunerStop.addEventListener("click", stopTuner);
   function tick() {
     flashBeat(beat);
     clickSound(beat);
-    beat = (beat + 1) % beatCount;
+    beat = (beat + 1) % beatsPerBar;
   }
 
   function restartClock() {
@@ -4066,59 +4068,30 @@ tunerStop.addEventListener("click", stopTuner);
     timer = window.setInterval(tick, 60000 / bpm);
   }
 
-  function setMeter(nextMeter) {
-    const counts = { "2/4": 2, "3/4": 3, "4/4": 4, "6/8": 6 };
-    if (!Object.prototype.hasOwnProperty.call(counts, nextMeter)) return;
-
-    meter = nextMeter;
-    beatCount = counts[meter];
-    beat = 0;
-    meterButtons.forEach(button => {
-      const selected = button.dataset.meter === meter;
-      button.classList.toggle("active", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-    createBeatLights();
-    if (isRunning) {
-      tick();
-      restartClock();
-      status.textContent = `Metronom działa w metrum ${meter}.`;
-    } else {
-      status.textContent = `Wybrano metrum ${meter}.`;
-    }
-  }
-
   async function startMetronome() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-
     if (!AudioContextClass) {
       status.textContent = "Ta przeglądarka nie obsługuje dźwięku metronomu.";
       return;
     }
-
     try {
-      if (!audioContext || audioContext.state === "closed") {
-        audioContext = new AudioContextClass();
-      }
-
+      if (!audioContext || audioContext.state === "closed") audioContext = new AudioContextClass();
       if (audioContext.state === "suspended") await audioContext.resume();
-
       if (isRunning) {
         window.clearInterval(timer);
         timer = null;
         isRunning = false;
         toggle.textContent = "START";
         status.textContent = "Metronom wstrzymany. Kliknij START, aby wznowić.";
-        beatContainer.querySelectorAll(".metronome-beat").forEach(light => light.classList.remove("active"));
+        beatLights.forEach(light => light.classList.remove("active"));
         return;
       }
-
       isRunning = true;
       beat = 0;
       tick();
       restartClock();
       toggle.textContent = "STOP";
-      status.textContent = `Metronom działa w metrum ${meter}.`;
+      status.textContent = `Metronom działa — metrum ${beatsPerBar}/4${beatsPerBar === 6 ? ' (6/8)' : ''}.`;
     } catch (error) {
       status.textContent = "Nie udało się uruchomić dźwięku. Spróbuj ponownie.";
     }
@@ -4130,22 +4103,29 @@ tunerStop.addEventListener("click", stopTuner);
     isRunning = false;
     beat = 0;
     toggle.textContent = "START";
-    beatContainer.querySelectorAll(".metronome-beat").forEach(light => light.classList.remove("active"));
-
+    beatLights.forEach(light => light.classList.remove("active"));
     if (audioContext && audioContext.state !== "closed") {
       await audioContext.close();
       audioContext = null;
     }
-
     status.textContent = "Metronom jest wyłączony.";
   }
 
+  meterSelect.addEventListener("change", () => {
+    beatsPerBar = Number(meterSelect.value);
+    beat = 0;
+    renderBeats();
+    if (isRunning) {
+      tick();
+      restartClock();
+    }
+    status.textContent = `Wybrane metrum: ${meterSelect.options[meterSelect.selectedIndex].text}.`;
+  });
   range.addEventListener("input", () => setTempo(range.value));
   number.addEventListener("change", () => setTempo(number.value));
-  meterButtons.forEach(button => button.addEventListener("click", () => setMeter(button.dataset.meter)));
   toggle.addEventListener("click", startMetronome);
   off.addEventListener("click", turnOff);
-  createBeatLights();
+  renderBeats();
   showTempo();
 })();
 
