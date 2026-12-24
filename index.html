@@ -1724,6 +1724,93 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 
 }
 
+
+
+
+nav .nav-group { position: relative; display: inline-block; color: #ededf0; font-size: .78rem; letter-spacing: .35px; }
+nav .nav-group summary { list-style: none; cursor: pointer; margin: 0; padding: 8px 11px; border-radius: 8px; font-weight: 800; }
+nav .nav-group summary::-webkit-details-marker { display: none; }
+nav .nav-group summary::after { content: " ▾"; color: #ff5260; }
+nav .nav-group[open] summary, nav .nav-group summary:hover { background: rgba(224,0,22,.20); color: #fff; }
+nav .nav-dropdown { position: absolute; top: calc(100% + 8px); left: 0; z-index: 100; display: grid; min-width: 190px; padding: 7px; border: 1px solid rgba(255,55,65,.4); border-radius: 10px; background: rgba(10,10,12,.98); box-shadow: 0 12px 28px rgba(0,0,0,.45); text-align: left; }
+nav .nav-dropdown a { display: block; margin: 0; padding: 9px 10px; white-space: nowrap; }
+@media (max-width: 700px) { nav .nav-group { font-size: .72rem; } nav .nav-group summary { padding: 7px 8px; } nav .nav-dropdown { left: 50%; transform: translateX(-50%); } }
+
+/* ===== SEZONOWE MOTYWY GUITAR WORLD ===== */
+.seasons-hub { overflow: hidden; }
+.seasons-intro { max-width: 760px; margin: 0 auto 12px; }
+.season-status { color: #ffd36a !important; font-weight: 800; min-height: 26px; }
+.season-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1080px; margin: 24px auto 0; }
+.season-card { min-width: 0; padding: 18px 15px; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; background: rgba(8,8,10,.72); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.season-card h3 { margin: 8px 0; color: #fff; }
+.season-card p { min-height: 52px; margin: 8px 0; font-size: 14px; }
+.season-card small { color: #c9c9ce; }
+.season-card.active { border: 2px solid #ffd36a; box-shadow: 0 0 24px rgba(255,211,106,.22); transform: translateY(-3px); }
+.season-art { display: flex; align-items: center; justify-content: center; min-height: 145px; }
+.season-art svg { width: 100%; max-width: 220px; height: auto; }
+body.season-christmas { background-image: radial-gradient(ellipse at 50% -15%, rgba(80,190,220,.25), transparent 52%), linear-gradient(180deg,#073b42 0%,#102b35 35%,#101014 75%,#070709 100%) !important; }
+body.season-christmas header { background: linear-gradient(135deg,#0d7652,#064b42 58%,#092c35) !important; }
+body.season-christmas nav { border-bottom-color: rgba(120,230,190,.4); }
+body.season-christmas nav a:hover, body.season-christmas nav a:focus-visible { background: rgba(40,190,130,.2); }
+body.season-christmas > section { border-color: #278b68; }
+body.season-christmas section > h2::after { background: linear-gradient(90deg,#278b68,#e5f5ff); }
+body.season-easter { background-image: radial-gradient(ellipse at 50% -15%,rgba(255,218,155,.3),transparent 52%),linear-gradient(180deg,#456b4b 0%,#263d35 35%,#15151a 75%,#09090b 100%) !important; }
+body.season-easter header { background: linear-gradient(135deg,#7a9c4b,#4e7847 58%,#34523e) !important; }
+body.season-easter nav { border-bottom-color: rgba(231,205,126,.45); }
+body.season-easter nav a:hover, body.season-easter nav a:focus-visible { background: rgba(205,190,105,.2); }
+body.season-easter > section { border-color: #a4b86a; }
+body.season-easter section > h2::after { background: linear-gradient(90deg,#8cab58,#f4d28b); }
+body.season-halloween { background-image: radial-gradient(ellipse at 50% -15%,rgba(160,75,220,.25),transparent 52%),linear-gradient(180deg,#32134d 0%,#1d102c 35%,#111014 75%,#070609 100%) !important; }
+body.season-halloween header { background: linear-gradient(135deg,#6a2a83,#3d174f 58%,#210d31) !important; }
+body.season-halloween nav { border-bottom-color: rgba(255,130,35,.4); }
+body.season-halloween nav a:hover, body.season-halloween nav a:focus-visible { background: rgba(255,120,20,.2); }
+body.season-halloween > section { border-color: #a64bd1; }
+body.season-halloween section > h2::after { background: linear-gradient(90deg,#a64bd1,#ff8a24); }
+
+/* ===== ILUSTRACJE SEZONOWE NA CAŁEJ STRONIE ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .30;
+  background-repeat: repeat;
+  background-size: 190px 190px;
+  transition: opacity .5s ease;
+}
+body.season-christmas::before {
+  opacity: .42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23d9f5ff' stroke-width='2' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M34 22v24M22 34h24M26 26l16 16M42 26L26 42'/%3E%3Cpath d='M145 112v22m-11-11h22m-18-7l14 14m0-14l-14 14'/%3E%3C/g%3E%3Ccircle cx='105' cy='38' r='3' fill='%23e9fbff'/%3E%3Ccircle cx='65' cy='145' r='4' fill='%23e9fbff'/%3E%3Cpath d='M105 145l-12 20h24z' fill='%232c9b70' stroke='%23b5ebd7' stroke-width='2'/%3E%3Cpath d='M105 153v12m-7-7h14' stroke='%23f4d36a' stroke-width='2'/%3E%3C/svg%3E");
+}
+body.season-easter::before {
+  opacity: .40;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg stroke='%23d8edb0' stroke-width='2'%3E%3Cpath d='M38 40c-18-17-24 8-4 14 5-6 7-10 4-14zm0 0c17-18 25 6 4 14' fill='%237fae65'/%3E%3Cpath d='M140 130c-18-17-24 8-4 14 5-6 7-10 4-14zm0 0c17-18 25 6 4 14' fill='%237fae65'/%3E%3C/g%3E%3Cellipse cx='112' cy='48' rx='10' ry='14' fill='%23e6a8c2' stroke='%23fff0f5' stroke-width='2'/%3E%3Cpath d='M112 35v26m-9-13h18' stroke='%23fff0f5' stroke-width='2'/%3E%3Ccircle cx='54' cy='130' r='7' fill='%23f1d36b'/%3E%3Cpath d='M54 118v24m-12-12h24m-20-8l16 16m0-16l-16 16' stroke='%23f1d36b' stroke-width='2'/%3E%3C/svg%3E");
+}
+body.season-halloween::before {
+  opacity: .42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cpath d='M30 43q12-18 24 0q12-18 24 0q-12 2-24 14q-12-12-24-14z' fill='%23b58be8'/%3E%3Cpath d='M123 124q12-18 24 0q12-18 24 0q-12 2-24 14q-12-12-24-14z' fill='%23b58be8'/%3E%3Cpath d='M95 40c-18 0-28 15-25 31 2 14 12 22 25 22s23-8 25-22c3-16-7-31-25-31z' fill='%23ef8b2c' stroke='%23ffc06b' stroke-width='2'/%3E%3Cpath d='M91 41q-2-9 7-12q5 8-3 13M84 62l7 6m15-6l-7 6m-4 9q-8 8-16 0' fill='none' stroke='%23251235' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Czapka Mikołaja na logo — pojawia się wyłącznie w sezonie świątecznym. */
+.seasonal-santa-hat {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  width: 92px;
+  height: 82px;
+  left: calc(50% + 118px);
+  top: -5px;
+  transform: rotate(17deg);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.45));
+}
+body.season-christmas .seasonal-santa-hat { display: block; }
+@media (max-width: 700px) {
+  .seasonal-santa-hat { width: 68px; height: 62px; left: calc(50% + 76px); top: 0; }
+}
+@media (max-width: 760px) { .season-cards { grid-template-columns: 1fr; max-width: 440px; } .season-card p { min-height: 0; } }
+
 </style>
 </head>
 
@@ -1734,21 +1821,40 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
 <header>
   <div class="header-content">
     <img src="logo-gw.png" alt="Guitar World" class="header-logo">
+    <svg class="seasonal-santa-hat" viewBox="0 0 100 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 68C20 42 39 13 67 8c-5 18 2 34 21 47 5 4 8 9 8 14H13z" fill="#d71920" stroke="#8f0710" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M65 9c10-3 19 2 22 12 2 8-3 15-10 17-8-7-13-17-12-29z" fill="#fff" stroke="#ddd" stroke-width="2"/>
+      <path d="M10 65c22-9 59-7 85 4 5 2 7 8 3 12-4 7-12 8-20 5-22-8-45-9-66-3-8 2-14-2-14-8 0-5 4-8 12-10z" fill="#fff" stroke="#ddd" stroke-width="3"/>
+    </svg>
   </div>
   <p>ROCK • METAL • GUITAR</p>
 </header>
 
-<nav>
-  <a href="#taby">TABULATURY</a>
-  <a href="#winter-songs-section">TYLKO W SEZONIE ZIMOWYM</a>
-  <a href="#riffy">RIFFY</a>
-  <a href="#jak-grac">JAK GRAĆ?</a>
-  <a href="#akordy">AKORDY</a>
-  <a href="#trening-akordow">TRENING AKORDÓW</a>
-  <a href="#narzedzia">STROIK</a>
+<nav aria-label="Nawigacja główna">
+  <details class="nav-group">
+    <summary>NAUKA</summary>
+    <div class="nav-dropdown">
+      <a href="#taby">TABULATURY</a>
+      <a href="#riffy">RIFFY</a>
+      <a href="#jak-grac">GITARA OD PODSTAW</a>
+    </div>
+  </details>
+  <details class="nav-group">
+    <summary>AKORDY</summary>
+    <div class="nav-dropdown">
+      <a href="#akordy">BIBLIOTEKA AKORDÓW</a>
+      <a href="#trening-akordow">TRENING AKORDÓW</a>
+    </div>
+  </details>
   <a href="#narzedzia">NARZĘDZIA</a>
-  <a href="#notatnik">NOTATNIK</a>
-  <a href="#wyzwania">WYZWANIA</a>
+  <details class="nav-group">
+    <summary>POSTĘPY</summary>
+    <div class="nav-dropdown">
+      <a href="#wyzwania">WYZWANIA I OSIĄGNIĘCIA</a>
+      <a href="#notatnik">NOTATNIK GITARZYSTY</a>
+    </div>
+  </details>
+  <a href="#sezony">SEZONY</a>
   <button class="vibe-button" onclick="changeVibe()">CHANGE THE VIBE</button>
 </nav>
 
@@ -1759,6 +1865,54 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
   <p><strong>Chwyć gitarę i zaczynamy! </strong></p>
   <div class="buttons-container">
     <a href="o-stronie.html" class="about-button"> O STRONIE</a>
+  </div>
+</section>
+
+<section id="sezony" class="seasons-hub">
+  <h2>SEZONY W GUITAR WORLD</h2>
+  <p class="seasons-intro">Guitar World zmienia klimat razem z kalendarzem. Każde święto ma własne ilustracje i dopasowaną kolorystykę.</p>
+  <p id="season-status" class="season-status" aria-live="polite">Aktualnie trwa standardowy sezon Guitar World.</p>
+  <div class="season-cards">
+    <article class="season-card" data-season-card="christmas">
+      <div class="season-art" aria-hidden="true">
+        <svg viewBox="0 0 220 145" role="img" aria-label="Ilustracja świątecznej gitary i choinki">
+          <path d="M28 119 74 31 120 119Z" fill="#16834a" stroke="#b8f2cf" stroke-width="4"/><path d="M74 31v88M49 78h51M39 98h70" stroke="#e9fff0" stroke-width="4"/><circle cx="74" cy="22" r="9" fill="#ffd45c"/>
+          <path d="M147 39c-18 0-25 16-18 29 5 9 2 17-5 24-11 13-1 35 17 35 7 0 12-3 17-8 5 5 10 8 17 8 18 0 28-22 17-35-7-7-10-15-5-24 7-13 0-29-18-29-5 0-9 2-13 6-4-4-8-6-12-6Z" fill="#b9783f" stroke="#f3d4a9" stroke-width="3"/>
+          <path d="M158 31v98M151 62h14M151 82h14M151 102h14" stroke="#fff0c8" stroke-width="2"/><path d="m135 51 9 7m31-7-9 7m-31 31 9 7m31-7-9 7" stroke="#e9c56c" stroke-width="4"/>
+          <circle cx="192" cy="23" r="5" fill="#e84b55"/><circle cx="23" cy="35" r="4" fill="#fff"/><circle cx="202" cy="90" r="4" fill="#fff"/>
+        </svg>
+      </div>
+      <h3>BOŻE NARODZENIE</h3><p>Śnieżny klimat, choinki, złote światełka i gitarowe akcenty.</p>
+      <small>1 grudnia – 6 stycznia</small>
+    </article>
+    <article class="season-card" data-season-card="easter">
+      <div class="season-art" aria-hidden="true">
+        <svg viewBox="0 0 220 145" role="img" aria-label="Ilustracja wielkanocnych pisanek i wiosennych kwiatów">
+          <path d="M0 123Q55 95 110 123T220 123v22H0Z" fill="#79a94b"/>
+          <ellipse cx="68" cy="83" rx="25" ry="34" fill="#f4c84c" stroke="#fff0b0" stroke-width="3"/><path d="M46 81q22-18 44 0M47 95q21 15 42 0" fill="none" stroke="#fff8df" stroke-width="5"/>
+          <ellipse cx="130" cy="86" rx="24" ry="32" fill="#e98cae" stroke="#ffd5e4" stroke-width="3"/><path d="M108 80q22 15 44 0M110 97q20-15 40 0" fill="none" stroke="#fff0f5" stroke-width="5"/>
+          <path d="M178 116V59m0 29q-20-20-28-4 12 19 28 4m0-14q18-20 27-4-10 18-27 4" fill="#3e9b60"/>
+          <g fill="#f8e9ff" stroke="#c58acb" stroke-width="2"><circle cx="178" cy="48" r="10"/><circle cx="165" cy="48" r="8"/><circle cx="191" cy="48" r="8"/><circle cx="178" cy="35" r="8"/></g><circle cx="178" cy="48" r="5" fill="#f4c84c"/>
+          <path d="M24 111v-27m0 10q-12-14-19-4 6 14 19 4m0 0q12-14 19-4-6 14-19 4" fill="#55a66c"/>
+        </svg>
+      </div>
+      <h3>WIELKANOC</h3><p>Wiosenne kolory, pisanki, kwiaty i lekki świąteczny motyw.</p>
+      <small>Od Niedzieli Palmowej do Poniedziałku Wielkanocnego</small>
+    </article>
+    <article class="season-card" data-season-card="halloween">
+      <div class="season-art" aria-hidden="true">
+        <svg viewBox="0 0 220 145" role="img" aria-label="Ilustracja dyni, nietoperzy i księżyca na Halloween">
+          <path d="M157 15a34 34 0 1 0 34 46 30 30 0 0 1-34-46Z" fill="#f6e8b5"/>
+          <path d="M24 42q14-18 28 0 14-18 28 0-14-4-28 15-14-19-28-15Z" fill="#29233f" stroke="#8b7ab8" stroke-width="2"/>
+          <path d="M72 99q0-34 25-34 9-16 18 0 25 0 25 34 0 24-34 24T72 99Z" fill="#f27a1a" stroke="#ffc06b" stroke-width="3"/>
+          <path d="M111 64q-10-13 1-21 12 7 3 21" fill="#5b8b43"/><path d="m89 91 12 5-12 6Zm35 0-12 5 12 6Z" fill="#2a1b22"/><path d="M101 111h21l-10 8Z" fill="#2a1b22"/>
+          <path d="M28 121 39 96l11 25m-11-25 11-13m-11 13-11-13" stroke="#8170a6" stroke-width="3" fill="none"/>
+          <circle cx="192" cy="105" r="3" fill="#f7d56a"/><circle cx="174" cy="123" r="2" fill="#f7d56a"/>
+        </svg>
+      </div>
+      <h3>HALLOWEEN</h3><p>Mroczny klimat, dynie, nietoperze, księżyc i pomarańczowo-fioletowe akcenty.</p>
+      <small>20 października – 1 listopada</small>
+    </article>
   </div>
 </section>
 
@@ -1846,6 +2000,14 @@ body.neon-mode > section { animation: neonPulse 4s ease-in-out infinite; }
     <p class="difficulty hard">POZIOM TRUDNOŚCI: TRUDNY</p>
     <p> Tabulatura – Master of Puppets</p>
     <img src="master-of-puppets.png" width="300" alt="Master of Puppets – Metallica">
+  </div>
+
+  <div class="difficulty-item" data-levels="medium">
+    <h3> HEART-SHAPED BOX – NIRVANA </h3>
+    <p class="tuning">Strojenie klasyczne: E A D G B E</p>
+    <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
+    <p>Tabulatura – Heart-Shaped Box</p>
+    <img src="heart-shaped-box.png" width="300" alt="Heart-Shaped Box – Nirvana, tabulatura gitarowa">
   </div>
 </section>
 
@@ -2469,7 +2631,7 @@ function searchSongs() {
   let foundSongs = 0;
 
   allSongs.forEach(song => {
-    // Poza sezonem zimowym nie pokazujemy Cichej nocy w wynikach wyszukiwania.
+    // Poza sezonem Bożego Narodzenia nie pokazujemy Cichej nocy w wynikach wyszukiwania.
     const winterSection = song.closest("#winter-songs-section");
     if (winterSection && winterSection.classList.contains("hidden")) return;
 
@@ -2524,18 +2686,74 @@ const filterButtons = document.querySelectorAll(".filter-button");
 const difficultyItems = document.querySelectorAll(".difficulty-item");
 const filterInfo = document.getElementById("filter-info");
 
-// Sekcja „Cicha noc” jest dostępna od 1 grudnia do 6 stycznia.
+// Automatyczne motywy świąteczne – daty sprawdzane według lokalnego kalendarza.
 const winterSongsSection = document.getElementById("winter-songs-section");
-if (winterSongsSection) {
-  const today = new Date();
-  const month = today.getMonth(); // 0 = styczeń, 11 = grudzień
-  const day = today.getDate();
-  const winterSeasonActive =
-    (month === 11 && day >= 1) ||
-    (month === 0 && day <= 6);
+const seasonStatus = document.getElementById("season-status");
+const seasonCards = document.querySelectorAll("[data-season-card]");
 
-  winterSongsSection.classList.toggle("hidden", !winterSeasonActive);
+function getEasterDate(year) {
+  // Algorytm Meeusa/Jonesa/Butchera dla gregoriańskiej daty Wielkanocy.
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
 }
+
+function dateOnly(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function updateSeasonTheme() {
+  const today = dateOnly(new Date());
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const day = today.getDate();
+  let activeSeason = "";
+  let message = "Aktualnie trwa standardowy sezon Guitar World.";
+
+  const christmasActive = (month === 11 && day >= 1) || (month === 0 && day <= 6);
+  const halloweenActive = (month === 9 && day >= 20) || (month === 10 && day === 1);
+  const easter = getEasterDate(year);
+  const easterStart = new Date(easter);
+  easterStart.setDate(easterStart.getDate() - 7); // Niedziela Palmowa
+  const easterEnd = new Date(easter);
+  easterEnd.setDate(easterEnd.getDate() + 1); // Poniedziałek Wielkanocny
+  const easterActive = today >= dateOnly(easterStart) && today <= dateOnly(easterEnd);
+
+  if (christmasActive) {
+    activeSeason = "christmas";
+    message = "Trwa sezon Bożego Narodzenia – Guitar World gra w zimowym klimacie!";
+  } else if (easterActive) {
+    activeSeason = "easter";
+    message = "Trwa sezon Wielkanocny – Guitar World wskakuje w wiosenny klimat!";
+  } else if (halloweenActive) {
+    activeSeason = "halloween";
+    message = "Trwa sezon Halloween – czas na mroczny klimat Guitar World!";
+  }
+
+  document.body.classList.remove("season-christmas", "season-easter", "season-halloween");
+  if (activeSeason) document.body.classList.add("season-" + activeSeason);
+  if (seasonStatus) seasonStatus.textContent = message;
+  seasonCards.forEach(card => card.classList.toggle("active", card.dataset.seasonCard === activeSeason));
+
+  // „Cicha noc” pojawia się wyłącznie w sezonie Bożego Narodzenia.
+  if (winterSongsSection) winterSongsSection.classList.toggle("hidden", activeSeason !== "christmas");
+}
+
+updateSeasonTheme();
+// Odświeżenie co minutę obsługuje także sytuację, gdy strona pozostaje otwarta o północy.
+setInterval(updateSeasonTheme, 60 * 1000);
 
 const filterMessages = {
   all: "Wyświetlasz wszystkie riffy i tabulatury.",
