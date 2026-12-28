@@ -3129,7 +3129,7 @@ renderChords();
   let streak = 0;
   let round = 0;
   let matchingFrames = 0;
-  let missedFrames = 0;
+  let wrongFrames = 0;
   let isRunning = false;
   let isWaitingForNext = false;
   let lastDetectionTime = 0;
@@ -3167,6 +3167,7 @@ renderChords();
     feedback.textContent = "Zagraj akord " + chord.name + "...";
     feedback.className = "training-feedback";
     matchingFrames = 0;
+    wrongFrames = 0;
     isWaitingForNext = false;
   }
 
@@ -3184,7 +3185,7 @@ renderChords();
   }
 
   function detectChordMatch() {
-    if (!analyser || !frequencyData || !currentChord) return false;
+    if (!analyser || !frequencyData || !currentChord) return null;
 
     analyser.getFloatFrequencyData(frequencyData);
 
@@ -3219,10 +3220,11 @@ renderChords();
       }
     }
 
-    if (strongestPeak < 0.001 || totalEnergy < 0.002) return false;
+    // Brak wyraźnego sygnału oznacza ciszę, a nie błędnie zagrany akord.
+    if (strongestPeak < 0.001 || totalEnergy < 0.002) return null;
 
     const expected = chordPitchClasses[currentChord.name];
-    if (!expected) return false;
+    if (!expected) return null;
 
     const expectedEnergy = expected.map(note => pitchEnergy[note]);
     const maximumExpected = Math.max(...expectedEnergy);
@@ -3281,26 +3283,34 @@ renderChords();
 
     const matched = detectChordMatch();
 
-    if (matched) {
+    if (matched === true) {
       matchingFrames++;
-      missedFrames = 0;
+      wrongFrames = 0;
 
       if (matchingFrames >= 5) {
         completeChord();
       } else {
         feedback.textContent = "Wykrywam dźwięki... utrzymaj akord.";
       }
-    } else {
+    } else if (matched === false) {
+      // Serię przerywa dopiero stabilnie wykryty, niepasujący akord.
       matchingFrames = 0;
-      missedFrames++;
-      if (missedFrames >= 10 && streak > 0) {
+      wrongFrames++;
+
+      if (wrongFrames >= 5 && streak > 0) {
         streak = 0;
-        missedFrames = 0;
+        wrongFrames = 0;
         updateProgress();
         document.dispatchEvent(new CustomEvent("guitarWorld:micProgress", {
           detail: { score, streak }
         }));
       }
+
+      feedback.textContent = "To nie ten akord. Zagraj " + currentChord.name + "...";
+    } else {
+      // Cisza podczas zmiany chwytu nie wpływa na serię.
+      matchingFrames = 0;
+      wrongFrames = 0;
       feedback.textContent = "Zagraj akord " + currentChord.name + "...";
     }
   }
@@ -3355,7 +3365,7 @@ renderChords();
       round = 0;
       previousChordName = null;
       matchingFrames = 0;
-      missedFrames = 0;
+      wrongFrames = 0;
       lastDetectionTime = 0;
       isRunning = true;
 
