@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <link rel="icon" type="image/png" href="gw-favicon.png">
-<link rel="shortcut icon" href="favicon.ico">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MPH9JRWQ"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MPH9JRWQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -2042,7 +2040,7 @@ body.season-christmas .seasonal-santa-hat { display: block; }
     <img src="jakwytresowaćsmoka.jpg" width="300" alt="Jak wytresować smoka – tabulatura gitarowa">
   </div>
 
-  <div class="difficulty-item" data-levels="easy">
+  <div class="difficulty-item" data-levels="easy" data-artist="Chivas">
     <h3> CHIVAS – DEATH NOTE</h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty easy">POZIOM TRUDNOŚCI: ŁATWY</p>
@@ -2052,7 +2050,7 @@ body.season-christmas .seasonal-santa-hat { display: block; }
   </div>
 
 
-  <div class="difficulty-item" data-levels="easy medium">
+  <div class="difficulty-item" data-levels="easy medium" data-artist="Chivas">
     <h3> CHIVAS NOWYBATMAN</h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty"><span class="easy">ŁATWY</span> / <span class="medium">ŚREDNI</span></p>
@@ -2062,14 +2060,14 @@ body.season-christmas .seasonal-santa-hat { display: block; }
     <img src="batman2.jpg" width="300" alt="Batman część 2">
   </div>
 
-  <div class="difficulty-item" data-levels="hard medium">
+  <div class="difficulty-item" data-levels="hard medium" data-artist="Metallica">
     <h3> ENTER SANDMAN – METALLICA </h3>
     <p class="tuning">Strojenie: E A D G B E (standardowe)</p>
     <p class="difficulty"><span class="hard">TRUDNY</span> / <span class="medium">ŚREDNI</span></p>
     <img src="enter-sandman.jpg" width="300" alt="Enter Sandman – Metallica">
   </div>
 
-  <div class="difficulty-item" data-levels="hard">
+  <div class="difficulty-item" data-levels="hard" data-artist="Metallica">
     <h3> MASTER OF PUPPETS – METALLICA </h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty hard">POZIOM TRUDNOŚCI: TRUDNY</p>
@@ -2077,7 +2075,15 @@ body.season-christmas .seasonal-santa-hat { display: block; }
     <img src="master-of-puppets.png" width="300" alt="Master of Puppets – Metallica">
   </div>
 
-  <div class="difficulty-item" data-levels="medium">
+  <div class="difficulty-item" data-levels="hard" data-artist="Metallica">
+    <h3> MASTER OF PUPPETS – METALLICA (SOLO)</h3>
+    <p class="tuning">Strojenie klasyczne: E A D G B E</p>
+    <p class="difficulty hard">POZIOM TRUDNOŚCI: TRUDNY</p>
+    <p>Solówka – Master of Puppets</p>
+    <img src="masterofpuppetssolo.png" width="300" alt="Master of Puppets – Metallica, solówka">
+  </div>
+
+  <div class="difficulty-item" data-levels="medium" data-artist="Nirvana">
     <h3> HEART-SHAPED BOX – NIRVANA </h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
@@ -2085,7 +2091,7 @@ body.season-christmas .seasonal-santa-hat { display: block; }
     <img src="heart-shaped-box.png" width="300" alt="Heart-Shaped Box – Nirvana, tabulatura gitarowa">
   </div>
 
-  <div class="difficulty-item" data-levels="medium">
+  <div class="difficulty-item" data-levels="medium" data-artist="Lady Pank">
     <h3>ZAMKI NA PIASKU – LADY PANK</h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
@@ -2112,7 +2118,7 @@ E|------------------------------|
 </pre>
   </div>
 
-  <div class="riff difficulty-item" data-levels="medium">
+  <div class="riff difficulty-item" data-levels="medium" data-artist="Metallica">
     <h3>ENTER SANDMAN – METALLICA </h3>
     <p class="tuning">Strojenie: E A D G B E (standardowe)</p>
     <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
@@ -2126,14 +2132,14 @@ E|-0----6-5--------------------
 </pre>
   </div>
 
-  <div class="riff difficulty-item" data-levels="medium">
+  <div class="riff difficulty-item" data-levels="medium" data-artist="AC/DC">
     <h3> BLACK IN BLACK – AC/DC </h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty medium">POZIOM TRUDNOŚCI: ŚREDNI</p>
     <img src="black-in-black.jpg" alt="Riff Black in Black – AC/DC" class="riff-image">
   </div>
 
-  <div class="riff difficulty-item" data-levels="easy">
+  <div class="riff difficulty-item" data-levels="easy" data-artist="White 2115">
     <h3>CALIFORNIA – WHITE 2115 </h3>
     <p class="tuning">Strojenie klasyczne: E A D G B E</p>
     <p class="difficulty easy">POZIOM TRUDNOŚCI: ŁATWY</p>
@@ -2782,7 +2788,10 @@ function searchSongs() {
     const tuning = tuningElement ? tuningElement.textContent : "Brak informacji";
     const difficulty = difficultyElement ? difficultyElement.textContent : "Brak informacji";
 
-    if (normalizeText(title).includes(query)) {
+    const artist = song.dataset.artist || "";
+    const searchableText = normalizeText(title + " " + artist);
+
+    if (searchableText.includes(query)) {
       foundSongs++;
       const type = song.closest("#taby") ? "TABULATURA" : "RIFF";
       const result = document.createElement("div");
@@ -4599,9 +4608,7 @@ animateSparks();
     if (event.key === 'Escape' && overlay.classList.contains('active')) closeZoom();
   });
 })();
-</script>
-
-
+</script> 
 <script>
   (function () {
     const button = document.getElementById('backToTop');
@@ -4610,6 +4617,5 @@ animateSparks();
     });
   })();
 </script>
-
 </body>
 </html>
